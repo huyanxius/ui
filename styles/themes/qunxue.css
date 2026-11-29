@@ -1,0 +1,114 @@
+:root[data-ui-theme='qunxue'] {
+  /*
+   * 群学根令牌来自 Qunxue d384101 的 frontend/src/styles/{tokens,theme}.css。
+   * 阅读台和应用外壳仍可保留各自的局部配色；挂到 body 的浮层使用这里的根主题。
+   */
+  --palette-white: #ffffff;
+  --palette-neutral-25: #f7f7f7;
+  --palette-neutral-50: #f5f5f5;
+  --palette-neutral-75: #f4f4f4;
+  --palette-neutral-100: #ededed;
+  --palette-neutral-125: #ececec;
+  --palette-neutral-150: #f2f2f2;
+  --palette-neutral-200: #e3e3e3;
+  --palette-neutral-300: #cccccc;
+  --palette-neutral-400: #b8b8b8;
+  --palette-neutral-500: #969696;
+  --palette-neutral-600: #6c6c6c;
+  --palette-neutral-800: #303030;
+  --palette-neutral-950: #111111;
+  --palette-sage-100: #e6e7e3;
+  --palette-sage-125: #e0e4db;
+  --palette-sage-250: #c9d0c4;
+  --palette-sage-300: #c9ccc6;
+  --palette-sage-400: #a4aaa2;
+  --palette-sage-500: #92998f;
+  --palette-sage-700: #50574f;
+  --palette-sage-800: #383d38;
+  --palette-sage-850: #303630;
+  --palette-sage-875: #2a2e29;
+  --palette-sage-900: #262b26;
+  --palette-sage-950: #20241f;
+  --palette-graphite-700: #303331;
+  --palette-graphite-750: #2b2d2c;
+  --palette-graphite-800: #242625;
+  --palette-graphite-900: #202221;
+  --palette-graphite-950: #1c1e1d;
+  --palette-rose-50: #f8edef;
+  --palette-rose-150: #d8b3b7;
+  --palette-rose-300: #e2a3a6;
+  --palette-rose-600: #98434b;
+  --palette-rose-800: #704b4f;
+  --palette-rose-900: #382729;
+
+  --ui-color-canvas: light-dark(var(--palette-neutral-50), var(--palette-graphite-950));
+  --ui-color-surface: light-dark(var(--palette-white), var(--palette-graphite-800));
+  --ui-color-surface-muted: light-dark(var(--palette-neutral-25), var(--palette-graphite-900));
+  --ui-color-surface-strong: light-dark(var(--palette-neutral-100), var(--palette-graphite-700));
+  --ui-color-page: var(--ui-color-surface);
+  --ui-color-stage: var(--ui-color-canvas);
+  /* 沿用群学课程删除确认的遮罩，而非 Inkpaw 浮层。 */
+  --ui-color-scrim: rgb(0 0 0 / 28%);
+  --ui-color-ink: light-dark(var(--palette-neutral-950), var(--palette-sage-100));
+  --ui-color-ink-soft: light-dark(var(--palette-neutral-800), var(--palette-sage-300));
+  --ui-color-muted: light-dark(var(--palette-neutral-600), var(--palette-sage-400));
+  --ui-color-faint: light-dark(var(--palette-neutral-500), var(--palette-sage-500));
+  --ui-color-rule: light-dark(var(--palette-neutral-200), var(--palette-sage-800));
+  --ui-color-rule-strong: light-dark(var(--palette-neutral-300), var(--palette-sage-700));
+  --ui-color-accent: light-dark(var(--palette-neutral-950), var(--palette-sage-125));
+  --ui-color-accent-hover: light-dark(var(--palette-neutral-800), var(--palette-sage-250));
+  --ui-color-accent-soft: light-dark(var(--palette-neutral-125), var(--palette-sage-850));
+  --ui-color-accent-line: var(--ui-color-rule-strong);
+  --ui-color-on-accent: light-dark(var(--palette-white), var(--palette-sage-950));
+  --ui-color-danger: light-dark(var(--palette-rose-600), var(--palette-rose-300));
+  --ui-color-danger-soft: light-dark(var(--palette-rose-50), var(--palette-rose-900));
+  --ui-color-danger-line: light-dark(var(--palette-rose-150), var(--palette-rose-800));
+  --ui-color-notice-line: light-dark(var(--palette-neutral-400), var(--palette-sage-700));
+
+  /* 仅供群学的兼容别名层读取，通用组件只依赖上面的语义角色。 */
+  --ui-qunxue-color-surface-raised: light-dark(var(--palette-white), var(--palette-graphite-750));
+  --ui-qunxue-color-accent-muted: light-dark(var(--palette-neutral-75), var(--palette-sage-900));
+  --ui-qunxue-color-notice: var(--ui-color-ink-soft);
+  --ui-qunxue-color-notice-soft: light-dark(var(--palette-neutral-150), var(--palette-sage-875));
+  --ui-qunxue-font-reading: 'Songti SC', 'Noto Serif CJK SC', Georgia, serif;
+  --ui-qunxue-text-body: 0.9375rem;
+  --ui-qunxue-text-body--line-height: 1.6;
+  --ui-qunxue-text-reading: 1rem;
+  --ui-qunxue-text-reading--line-height: 1.9;
+  --ui-qunxue-text-control: 0.8125rem;
+  --ui-qunxue-text-control--line-height: 1.5;
+  --ui-qunxue-focus-ring: var(--ui-color-accent);
+  --ui-qunxue-focus-width: 2px;
+  --ui-qunxue-focus-offset: 4px;
+
+  --ui-font-sans:
+    Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --ui-text-xs--line-height: 1.5;
+  --ui-text-sm--line-height: var(--ui-qunxue-text-body--line-height);
+  --ui-text-base--line-height: var(--ui-qunxue-text-body--line-height);
+  --ui-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ui-ease-spring: var(--ui-ease-out);
+  --ui-shadow-control: 0 1px 2px rgb(22 24 22 / 7%);
+  --ui-shadow-card: 0 18px 45px rgb(17 17 17 / 8%);
+  --ui-shadow-cover: 0 22px 60px rgb(17 17 17 / 10%);
+  --ui-shadow-focus: 0 0 0 var(--ui-qunxue-focus-width) var(--ui-qunxue-focus-ring);
+  --ui-radius-skeleton: 6px;
+  --ui-radius-indicator: 4px;
+  --ui-radius-label: 8px;
+  --ui-radius-control: 12px;
+  --ui-radius-card: 16px;
+  --ui-radius-dialog: 24px;
+  --ui-radius-pill: 999px;
+
+  --motion-fast: 140ms;
+  --motion-surface: 240ms;
+  --motion-page: 420ms;
+  --motion-press-scale: 1;
+  --motion-send-scale: 1;
+  --motion-dialog-offset: 0.75rem;
+  --motion-surface-scale: 0.98;
+  --motion-exit-ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --motion-spin: ui-spin 1s linear infinite;
+  --motion-skeleton: ui-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}

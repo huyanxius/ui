@@ -215,6 +215,7 @@ function App() {
             >
               <option value="inkpaw">Inkpaw</option>
               <option value="verify">Verify</option>
+              <option value="qunxue">群学</option>
             </select>
           </label>
           <label className="flex items-center gap-2">

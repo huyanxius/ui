@@ -46,6 +46,8 @@ Combobox 组合 Radix Popover 和 cmdk。传入 `items`（含 `value`、`label`�
 
 `data-ui-theme` 选择变量表，`data-theme` 在 `light` 和 `dark` 之间切换。把两者设在 `html` 上，挂到 `body` 的菜单和弹窗会一起切换。颜色用 `light-dark()` 定义两套值，`dark:` 工具类跟随显式的 `data-theme="dark"`。
 
+群学主题用 `data-ui-theme="qunxue"` 和 `@huyanxius/ui/themes/qunxue.css`。已有自己的焦点、明暗和 reduced-motion 基础样式的应用，可以改用 `@huyanxius/ui/tokens.css` 作为共享入口。此入口提供相同的 Tailwind 令牌、组件级动效和 dark 变体，不加载通用焦点、色彩模式或全局动效规则。
+
 新增主题时可复制 [Inkpaw 变量表](styles/themes/inkpaw.css)，换掉选择器和变量值。应用使用 `bg-surface`、`text-ink` 等语义类，也可以直接读 `var(--color-surface)`。主题入口关闭 Tailwind 的默认调色板。
 
 | 圆角 | 用途 | Inkpaw |

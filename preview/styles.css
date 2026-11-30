@@ -2,6 +2,7 @@
 @import '../styles/theme.css';
 @import '../styles/themes/inkpaw.css';
 @import '../styles/themes/verify.css';
+@import '../styles/themes/qunxue.css';
 @source './';
 @source '../src';
 

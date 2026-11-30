@@ -20,7 +20,9 @@
   "exports": {
     ".": "./src/index.ts",
     "./theme.css": "./styles/theme.css",
+    "./tokens.css": "./styles/tokens.css",
     "./themes/inkpaw.css": "./styles/themes/inkpaw.css",
+    "./themes/qunxue.css": "./styles/themes/qunxue.css",
     "./themes/verify.css": "./styles/themes/verify.css",
     "./checks": "./checks/tokens.ts"
   },

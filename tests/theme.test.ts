@@ -218,3 +218,96 @@ it.each(['light', 'dark'] as const)('preserves every Inkpaw color and shadow in 
     await page.close()
   }
 })
+
+// The Qunxue reference values come from frontend/src/styles/tokens.css at d384101,
+// before the host replaces its literals with one-way aliases.
+const qunxueColors = {
+  canvas: ['#f5f5f5', '#1c1e1d'],
+  surface: ['#ffffff', '#242625'],
+  'surface-muted': ['#f7f7f7', '#202221'],
+  'surface-strong': ['#ededed', '#303331'],
+  ink: ['#111111', '#e6e7e3'],
+  'ink-soft': ['#303030', '#c9ccc6'],
+  muted: ['#6c6c6c', '#a4aaa2'],
+  faint: ['#969696', '#92998f'],
+  rule: ['#e3e3e3', '#383d38'],
+  'rule-strong': ['#cccccc', '#50574f'],
+  accent: ['#111111', '#e0e4db'],
+  'accent-hover': ['#303030', '#c9d0c4'],
+  'accent-soft': ['#ececec', '#303630'],
+  'on-accent': ['#ffffff', '#20241f'],
+  danger: ['#98434b', '#e2a3a6'],
+  'danger-line': ['#d8b3b7', '#704b4f'],
+  'danger-soft': ['#f8edef', '#382729'],
+  'notice-line': ['#b8b8b8', '#50574f'],
+} as const
+
+it.each(['light', 'dark'] as const)(
+  'uses the Qunxue colors and typography in %s mode, including the delete portal',
+  async (scheme) => {
+    const page = await browser.newPage({ colorScheme: scheme })
+    try {
+      const response = await page.goto(new URL('preview/', server.resolvedUrls!.local[0]).href)
+      expect(response?.ok()).toBe(true)
+      await page.getByLabel('主题').selectOption('qunxue')
+      // Qunxue normally follows the OS scheme rather than setting data-theme explicitly.
+      await page.evaluate(() => delete document.documentElement.dataset.theme)
+      const index = scheme === 'light' ? 0 : 1
+      const checks = [
+        ...Object.entries(qunxueColors).map(([name, values]) => ({
+          token: `--color-${name}`, property: 'color', value: values[index],
+        })),
+        { token: '--ui-qunxue-font-reading', property: 'font-family', value: '"Songti SC", "Noto Serif CJK SC", Georgia, serif' },
+        { token: '--ui-qunxue-text-body', property: 'font-size', value: '0.9375rem' },
+        { token: '--ui-qunxue-text-body--line-height', property: 'line-height', value: '1.6' },
+        { token: '--ui-qunxue-text-reading', property: 'font-size', value: '1rem' },
+        { token: '--ui-qunxue-text-reading--line-height', property: 'line-height', value: '1.9' },
+        { token: '--ui-qunxue-text-control', property: 'font-size', value: '0.8125rem' },
+        { token: '--ui-qunxue-text-control--line-height', property: 'line-height', value: '1.5' },
+        { token: '--ui-qunxue-focus-width', property: 'outline-width', value: '2px' },
+        { token: '--ui-qunxue-focus-offset', property: 'outline-offset', value: '4px' },
+        { token: '--radius-indicator', property: 'border-top-left-radius', value: '4px' },
+        { token: '--radius-label', property: 'border-top-left-radius', value: '8px' },
+        { token: '--radius-control', property: 'border-top-left-radius', value: '12px' },
+        { token: '--radius-card', property: 'border-top-left-radius', value: '16px' },
+        { token: '--radius-dialog', property: 'border-top-left-radius', value: '24px' },
+      ]
+      const results = await page.evaluate((references) => {
+        const actual = document.body.appendChild(document.createElement('span'))
+        const expected = document.body.appendChild(document.createElement('span'))
+        return references.map(({ token, property, value }) => {
+          actual.style.setProperty('outline-style', 'solid')
+          expected.style.setProperty('outline-style', 'solid')
+          actual.style.setProperty(property, `var(${token})`)
+          expected.style.setProperty(property, value)
+          const result = {
+            token,
+            actual: getComputedStyle(actual).getPropertyValue(property),
+            expected: getComputedStyle(expected).getPropertyValue(property),
+          }
+          actual.style.removeProperty(property)
+          expected.style.removeProperty(property)
+          return result
+        })
+      }, checks)
+      for (const { token, actual, expected } of results) expect(actual, token).toBe(expected)
+
+      const trigger = page.locator('#alert-dialog').getByRole('button', { name: '删除草稿', exact: true })
+      await trigger.press('Enter')
+      const dialog = page.getByRole('alertdialog', { name: '删除草稿？' })
+      const style = await styleOf(dialog)
+      expect(style.backgroundColor).toBe(scheme === 'light' ? 'rgb(245, 245, 245)' : 'rgb(28, 30, 29)')
+      expect(style.borderTopLeftRadius).toBe('24px')
+      expect(style.fontFamily).toContain('Inter')
+      expect(await page.evaluate(() => document.body.querySelector(':scope > [role=alertdialog]') !== null)).toBe(true)
+      const cancel = dialog.getByRole('button', { name: '取消' })
+      await expect.poll(() => cancel.evaluate((element) => element === document.activeElement)).toBe(true)
+      await page.keyboard.press('Escape')
+      await dialog.waitFor({ state: 'hidden' })
+      await expect.poll(() => trigger.evaluate((element) => element === document.activeElement)).toBe(true)
+    } finally {
+      await page.close()
+    }
+  },
+  30_000,
+)
